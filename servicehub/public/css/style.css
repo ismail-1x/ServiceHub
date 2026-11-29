@@ -1,0 +1,342 @@
+/* Repeated colours, spacing, and page width live here
+   so they are easy to change in one place. */
+:root {
+    --primary-color: #874331;
+    --secondary-color: #5c4033;
+    --accent-color: #d9903d;
+
+    --background-color: #f3e9dc;
+    --surface-color: #ead8c4;
+
+    --text-color: #33251f;
+    --border-color: #c8ad94;
+    --focus-color: #33251f;
+
+    --spacing-small: 8px;
+    --spacing-medium: 16px;
+    --spacing-large: 24px;
+    --spacing-xlarge: 40px;
+
+    --content-width: 1100px;
+}
+
+
+/* Use the same box-sizing rule for every element. Makes it easier  */
+* {
+    box-sizing: border-box;
+}
+
+
+/* Base styles are inherited by most text on the page. */
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--background-color);
+}
+
+
+/* Header */
+
+header {
+    padding: var(--spacing-large);
+    color: white;
+    background-color: var(--primary-color);
+}
+
+header h1 {
+    max-width: var(--content-width);
+    margin: 0 auto;
+}
+
+
+/* Navigation starts in a vertical layout for smaller screens. */
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-small);
+
+    max-width: var(--content-width);
+    margin: var(--spacing-medium) auto 0;
+}
+
+nav a {
+    padding: 10px 14px;
+    border-radius: 4px;
+
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover {
+    background-color: var(--secondary-color);
+}
+
+/* A visible focus style helps people using a keyboard. */
+nav a:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 2px;
+}
+
+
+/* Main page area */
+
+main {
+    display: grid;
+    gap: var(--spacing-large);
+
+    width: calc(100% - 32px);
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: var(--spacing-large) 0;
+}
+
+
+/* Reusable layout class: use it wherever content needs two columns. */
+.content-grid {
+    display: grid;
+    gap: var(--spacing-large);
+}
+
+
+/* Reusable section style */
+
+section {
+    padding: var(--spacing-large);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: var(--surface-color);
+}
+
+
+/* Headings and readable text */
+
+h1,
+h2,
+h3 {
+    line-height: 1.2;
+}
+
+h2 {
+    color: var(--primary-color);
+}
+
+p,
+li {
+    max-width: 75ch;
+}
+
+
+/* Links */
+
+a {
+    color: var(--secondary-color);
+}
+
+a:hover {
+    text-decoration: none;
+}
+
+a:focus-visible {
+    outline: 3px solid var(--focus-color);
+    outline-offset: 2px;
+}
+
+
+/* Images shrink to fit their container. */
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* Gallery starts with one column on small screens. */
+
+.gallery {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-medium);
+}
+
+
+/* Wrap wide tables in a .table-wrap element in your HTML. */
+
+.table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 500px;
+    border-collapse: collapse;
+}
+
+caption {
+    padding: var(--spacing-small);
+    font-weight: bold;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+}
+
+th {
+    color: white;
+    background-color: var(--secondary-color);
+}
+
+
+/* Form controls */
+
+form {
+    width: 100%;
+    max-width: 600px;
+}
+
+label {
+    display: block;
+    margin-top: var(--spacing-medium);
+    font-weight: bold;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    margin-top: var(--spacing-small);
+    padding: 10px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+
+    font: inherit;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--focus-color);
+    outline-offset: 2px;
+}
+
+
+/* Buttons */
+
+button {
+    margin-top: var(--spacing-medium);
+    padding: 10px 18px;
+
+    border: 0;
+    border-radius: 4px;
+
+    color: white;
+    background-color: var(--primary-color);
+
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: var(--secondary-color);
+}
+
+
+/* Link styled as a button for the downloadable PDF */
+
+.download-link {
+    display: inline-block;
+    padding: 10px 14px;
+    border-radius: 4px;
+
+    color: white;
+    background-color: var(--primary-color);
+    text-decoration: none;
+}
+
+.download-link:hover {
+    background-color: var(--secondary-color);
+}
+
+
+/* Footer */
+
+footer {
+    margin-top: var(--spacing-large);
+    padding: var(--spacing-large);
+
+    color: white;
+    background-color: var(--primary-color);
+    text-align: center;
+}
+
+
+/* At wider sizes, navigation can fit in a row. */
+
+@media (min-width: 600px) {
+    nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+}
+
+
+/* At tablet size, content and gallery can use two columns. */
+
+@media (min-width: 768px) {
+    .content-grid,
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* Larger screens can show three gallery columns. */
+
+@media (min-width: 1000px) {
+    .gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* ServiceHub Get Started link */
+
+.start-button {
+    display: inline-block;
+
+    margin-top: var(--spacing-medium);
+    padding: 12px 20px;
+
+    color: white;
+    background-color: var(--primary-color);
+
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.start-button:hover {
+    color: white;
+    background-color: var(--secondary-color);
+}
+
+.start-button:focus-visible {
+    outline: 3px solid var(--focus-color);
+    outline-offset: 3px;
+}
+
+.brand {
+    font-size: 24px;
+    font-weight: bold;
+}
+
