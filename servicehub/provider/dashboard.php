@@ -12,7 +12,10 @@ include '../includes/navbar.php';
 ?>
 
 <main>
-
+    <a href="services.php">Manage My Services</a>
+    <a href="availability.php">Manage Availability</a>
+    <a href="appointments.php">Manage Appointments</a>
+    <a href="../reports/appointments.php">View Appointment Report</a>
     <h2>Provider Dashboard</h2>
 
     <p>

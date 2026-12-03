@@ -339,4 +339,58 @@ footer {
     font-size: 24px;
     font-weight: bold;
 }
+.table-container {
+    overflow-x: auto;
+}
 
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #cccccc;
+    padding: 10px;
+    text-align: left;
+}
+
+@media print {
+
+    header, .no-print {
+        display: none;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    main {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .table-container {
+        overflow: visible;
+    }
+
+    table {
+        font-size: 10pt;
+    }
+
+    tr {
+        break-inside: avoid;
+    }
+}
+.catalogue-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.catalogue-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}

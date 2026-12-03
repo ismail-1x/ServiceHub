@@ -14,7 +14,8 @@ include '../includes/navbar.php';
 <main>
 
     <h2>Customer Dashboard</h2>
-
+    <a href="../services.php">Browse Services</a>
+    <a href="appointments.php">My Appointments</a>
     <p>
         Welcome, <?= htmlspecialchars($_SESSION['name']) ?>!
     </p>

@@ -1,4 +1,3 @@
-
 <?php
 $pageTitle = "Home";
 
@@ -16,9 +15,10 @@ require __DIR__ . "/includes/navbar.php";
                 quickly and easily.
             </p>
 
-            <a href="#how-it-works" class="start-button">
-                Get Started
+            <a href="services.php" class="button">
+                Get Services
             </a>
+
         </section>
 
         <section id="how-it-works">
