@@ -1,0 +1,734 @@
+/* Repeated colours, spacing, and page width live here
+   so they are easy to change in one place. */
+:root {
+    --primary-color: #874331;
+    --secondary-color: #5c4033;
+    --accent-color: #d9903d;
+
+    --background-color: #f3e9dc;
+    --surface-color: #ead8c4;
+
+    --text-color: #33251f;
+    --border-color: #c8ad94;
+    --focus-color: #33251f;
+
+    --spacing-small: 8px;
+    --spacing-medium: 16px;
+    --spacing-large: 24px;
+    --spacing-xlarge: 40px;
+
+    --content-width: 1100px;
+}
+
+
+/* Use the same box-sizing rule for every element. Makes it easier  */
+* {
+    box-sizing: border-box;
+}
+
+
+/* Base styles are inherited by most text on the page. */
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--background-color);
+}
+
+
+/* Header */
+
+header {
+    padding: var(--spacing-large);
+    color: white;
+    background-color: var(--primary-color);
+}
+
+header h1 {
+    max-width: var(--content-width);
+    margin: 0 auto;
+}
+
+
+/* Navigation starts in a vertical layout for smaller screens. */
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-small);
+
+    max-width: var(--content-width);
+    margin: var(--spacing-medium) auto 0;
+}
+
+nav a {
+    padding: 10px 14px;
+    border-radius: 4px;
+
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover {
+    background-color: var(--secondary-color);
+}
+
+/* A visible focus style helps people using a keyboard. */
+nav a:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 2px;
+}
+
+
+/* Main page area */
+
+main {
+    display: grid;
+    gap: var(--spacing-large);
+
+    width: calc(100% - 32px);
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: var(--spacing-large) 0;
+}
+
+
+/* Reusable layout class: use it wherever content needs two columns. */
+.content-grid {
+    display: grid;
+    gap: var(--spacing-large);
+}
+
+
+/* Reusable section style */
+
+section {
+    padding: var(--spacing-large);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: var(--surface-color);
+}
+
+
+/* Headings and readable text */
+
+h1,
+h2,
+h3 {
+    line-height: 1.2;
+}
+
+h2 {
+    color: var(--primary-color);
+}
+
+p,
+li {
+    max-width: 75ch;
+}
+
+
+/* Links */
+
+a {
+    color: var(--secondary-color);
+}
+
+a:hover {
+    text-decoration: none;
+}
+
+a:focus-visible {
+    outline: 3px solid var(--focus-color);
+    outline-offset: 2px;
+}
+
+
+/* Images shrink to fit their container. */
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* Gallery starts with one column on small screens. */
+
+.gallery {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-medium);
+}
+
+
+/* Wrap wide tables in a .table-wrap element in your HTML. */
+
+.table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 500px;
+    border-collapse: collapse;
+}
+
+caption {
+    padding: var(--spacing-small);
+    font-weight: bold;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+}
+
+th {
+    color: white;
+    background-color: var(--secondary-color);
+}
+
+
+/* Form controls */
+
+form {
+    width: 100%;
+    max-width: 600px;
+}
+
+label {
+    display: block;
+    margin-top: var(--spacing-medium);
+    font-weight: bold;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    margin-top: var(--spacing-small);
+    padding: 10px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+
+    font: inherit;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--focus-color);
+    outline-offset: 2px;
+}
+
+
+/* Buttons */
+
+button {
+    margin-top: var(--spacing-medium);
+    padding: 10px 18px;
+
+    border: 0;
+    border-radius: 4px;
+
+    color: white;
+    background-color: var(--primary-color);
+
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: var(--secondary-color);
+}
+
+
+/* Link styled as a button for the downloadable PDF */
+
+.download-link {
+    display: inline-block;
+    padding: 10px 14px;
+    border-radius: 4px;
+
+    color: white;
+    background-color: var(--primary-color);
+    text-decoration: none;
+}
+
+.download-link:hover {
+    background-color: var(--secondary-color);
+}
+
+
+/* Footer */
+
+footer {
+    margin-top: var(--spacing-large);
+    padding: var(--spacing-large);
+
+    color: white;
+    background-color: var(--primary-color);
+    text-align: center;
+}
+
+
+/* At wider sizes, navigation can fit in a row. */
+
+@media (min-width: 600px) {
+    nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+}
+
+
+/* At tablet size, content and gallery can use two columns. */
+
+@media (min-width: 768px) {
+    .content-grid,
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* Larger screens can show three gallery columns. */
+
+@media (min-width: 1000px) {
+    .gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* ServiceHub Get Started link */
+
+.start-button {
+    display: inline-block;
+
+    margin-top: var(--spacing-medium);
+    padding: 12px 20px;
+
+    color: white;
+    background-color: var(--primary-color);
+
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.start-button:hover {
+    color: white;
+    background-color: var(--secondary-color);
+}
+
+.start-button:focus-visible {
+    outline: 3px solid var(--focus-color);
+    outline-offset: 3px;
+}
+
+.brand {
+    font-size: 24px;
+    font-weight: bold;
+}
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #cccccc;
+    padding: 10px;
+    text-align: left;
+}
+
+@media print {
+
+    header, .no-print {
+        display: none;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    main {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .table-container {
+        overflow: visible;
+    }
+
+    table {
+        font-size: 10pt;
+    }
+
+    tr {
+        break-inside: avoid;
+    }
+}
+.catalogue-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.catalogue-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+
+nav a[aria-current="page"] {
+    background-color: var(--secondary-color);
+    font-weight: bold;
+}
+
+nav form {
+    width: auto;
+    max-width: none;
+    margin: 0;
+}
+
+nav button {
+    margin: 0;
+    padding: 10px 14px;
+    border: 1px solid white;
+    background-color: transparent;
+}
+
+nav button:hover {
+    background-color: var(--secondary-color);
+}
+
+nav button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 2px;
+}
+
+footer p {
+    max-width: none;
+    margin: var(--spacing-small) 0;
+}
+
+footer a {
+    color: white;
+}
+
+main > a {
+    justify-self: start;
+}
+
+p:empty {
+    display: none;
+}
+
+.hero {
+    padding: var(--spacing-xlarge) var(--spacing-large);
+    border: 0;
+    color: white;
+    background-color: var(--primary-color);
+}
+
+.hero h2 {
+    margin-top: 0;
+    color: white;
+    font-size: 2rem;
+}
+
+.hero .button {
+    color: var(--primary-color);
+    background-color: white;
+    font-weight: bold;
+}
+
+.hero .button:hover {
+    color: var(--text-color);
+    background-color: var(--accent-color);
+}
+
+#how-it-works ol {
+    display: grid;
+    gap: var(--spacing-medium);
+    margin: 0;
+    padding: 0;
+    list-style-position: inside;
+}
+
+#how-it-works li {
+    max-width: none;
+    padding: var(--spacing-medium);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: var(--background-color);
+    font-weight: bold;
+}
+
+.message {
+    max-width: 600px;
+    padding: var(--spacing-medium);
+    border: 1px solid;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.message-error {
+    color: #7a1212;
+    background-color: #fbe3e3;
+    border-color: #7a1212;
+}
+
+.message-success {
+    color: #1d5c2e;
+    background-color: #e0f2e5;
+    border-color: #1d5c2e;
+}
+
+.hint {
+    margin: var(--spacing-small) 0 0;
+    font-size: 0.9rem;
+}
+
+#start-error,
+#end-error {
+    margin: var(--spacing-small) 0 0;
+    color: #7a1212;
+    font-weight: bold;
+}
+
+#search-status:not(:empty) {
+    max-width: 600px;
+    margin: 0;
+    padding: var(--spacing-medium);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background-color: white;
+    font-weight: bold;
+}
+
+.form-box,
+.search-form,
+.preference-form {
+    padding: var(--spacing-large);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: var(--surface-color);
+}
+
+textarea {
+    min-height: 120px;
+}
+
+input[type="checkbox"] {
+    width: auto;
+    margin: 0 var(--spacing-small) 0 0;
+}
+
+.search-form .button,
+.search-form button,
+.preference-form button {
+    margin-top: var(--spacing-medium);
+}
+
+.result-count {
+    font-weight: bold;
+}
+
+.service-card,
+.appointment-card,
+.availability-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-small);
+    padding: var(--spacing-medium);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: var(--background-color);
+}
+
+.service-card h3,
+.appointment-card h3,
+.availability-card h3 {
+    margin: 0;
+}
+
+.service-card p,
+.appointment-card p,
+.availability-card p {
+    margin: 0;
+}
+
+.service-card > a {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+.service-price {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.appointment-card form,
+.availability-card form {
+    width: auto;
+    max-width: none;
+}
+
+.appointment-card button,
+.availability-card button {
+    margin-right: var(--spacing-small);
+}
+
+.card-actions,
+.dashboard-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-small);
+}
+
+.service-details p,
+.booking-summary p {
+    margin: var(--spacing-small) 0;
+}
+
+.back-link {
+    font-weight: bold;
+}
+
+.button {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 4px;
+    color: white;
+    background-color: var(--primary-color);
+    text-decoration: none;
+}
+
+.button:hover {
+    background-color: var(--secondary-color);
+}
+
+.button-light {
+    border: 1px solid var(--secondary-color);
+    color: var(--secondary-color);
+    background-color: transparent;
+}
+
+.button-light:hover {
+    color: white;
+}
+
+.button-danger {
+    background-color: #7a1212;
+}
+
+.button-danger:hover {
+    background-color: #560c0c;
+}
+
+button + a {
+    margin-left: var(--spacing-small);
+}
+
+.status {
+    display: inline-block;
+    padding: 2px 10px;
+    border: 1px solid;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.status-pending {
+    color: #6b4a00;
+    background-color: #fff1cc;
+    border-color: #6b4a00;
+}
+
+.status-confirmed {
+    color: #1d4f7a;
+    background-color: #e0eefa;
+    border-color: #1d4f7a;
+}
+
+.status-completed {
+    color: #1d5c2e;
+    background-color: #e0f2e5;
+    border-color: #1d5c2e;
+}
+
+.status-cancelled {
+    color: #7a1212;
+    background-color: #fbe3e3;
+    border-color: #7a1212;
+}
+
+.empty-state {
+    max-width: none;
+    padding: var(--spacing-large);
+    border: 2px dashed var(--border-color);
+    border-radius: 6px;
+    text-align: center;
+}
+
+.report-summary {
+    background-color: white;
+}
+
+@media (min-width: 768px) {
+    #how-it-works ol {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media print {
+    footer {
+        margin-top: 20px;
+        color: black;
+        background: white;
+        border-top: 1px solid black;
+    }
+
+    footer a {
+        color: black;
+    }
+
+    section {
+        padding: 0;
+        border: 0;
+        background: white;
+    }
+
+    .report-summary {
+        padding: 10px;
+        border: 1px solid black;
+    }
+
+    th {
+        color: black;
+        background: #dddddd;
+    }
+
+    .status {
+        border: 1px solid black;
+        color: black;
+        background: white;
+    }
+}
